@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
@@ -12,6 +12,15 @@ test('critical scene textures are preloaded and the CDN connection is warmed', (
   for (const asset of ['wall_c.jpg', 'wall_n.jpg', 'wood_c.jpg', 'wood_n.jpg', 'marble_c.jpg', 'tile_c.jpg', 'tile_n.jpg']) {
     assert.ok(html.includes(`<link rel="preload" as="image" href="assets/tex/${asset}">`), `missing texture preload: ${asset}`);
   }
+});
+
+test('all preloaded textures and local gameplay bundles exist in the deployable tree', () => {
+  const files = [
+    'assets/voice.js', 'assets/track.js', 'assets/extra.js', 'assets/wolf.js', 'js/part1.js', 'css/game.css',
+    'assets/tex/wall_c.jpg', 'assets/tex/wall_n.jpg', 'assets/tex/wood_c.jpg', 'assets/tex/wood_n.jpg',
+    'assets/tex/marble_c.jpg', 'assets/tex/tile_c.jpg', 'assets/tex/tile_n.jpg'
+  ];
+  for (const file of files) assert.ok(existsSync(new URL('../' + file, import.meta.url)), `missing deploy asset: ${file}`);
 });
 
 test('gameplay script parses without syntax errors', () => {
