@@ -92,6 +92,12 @@ test('chapter-entry cinematics do not consume the later boss-reveal cutscene key
   assert.match(js, /function startBoss\(\)[\s\S]*?\['Fight',\(\)=>startCinematic\('boss'\)\]/);
 });
 
+test('Eli reveal voice cue points to the existing bundled recording segment', () => {
+  assert.match(js, /e:\[\[0,4\.5\]/);
+  assert.match(js, /e:\['It\\u2019s me\. Turn your light off\. Please\. It hurts\.'/);
+  assert.match(js, /\['Crouch and freeze','e0'\]/);
+});
+
 test('Eli mimic boss cinematic frames and animates Eli rather than the Pale Mother', () => {
   assert.match(js, /if\(kind==='boss'&&ch===4\)eliAnim\(\)/);
   assert.match(js, /kind==='boss'&&ch===4&&eliBody&&eliBody\.visible/);
