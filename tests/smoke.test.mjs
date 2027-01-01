@@ -113,6 +113,12 @@ test('low-end mobile fallback only drops shadows after sustained pressure at min
   assert.match(js, /MEASURING  ·  '\+\(mobileGPU\?30:60\)\+' FPS TARGET/);
 });
 
+test('gamepad prompts use PlayStation labels for Sony controllers and Xbox labels otherwise', () => {
+  assert.match(js, /playstation\|dualshock\|dualsense\|054c/);
+  assert.match(js, /\['✕','○','□','△','L1','R1','L2','R2','Share','Options'/);
+  assert.match(js, /\['A','B','X','Y','LB','RB','LT','RT','View','Menu'/);
+});
+
 test('gamepad remapping rejects duplicate button assignments', () => {
   assert.match(js, /Object\.keys\(padBindings\)\.find\(q=>q!==k&&padBindings\[q\]===i\)/);
   assert.match(js, /Button already assigned to '\+conflict/);
