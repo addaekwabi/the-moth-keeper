@@ -85,6 +85,12 @@ test('Pale Mother boss instructions describe the actual collectible light marker
   assert.match(js, /if\(Math\.hypot\(P\.x-n\.position\.x,P\.z-n\.position\.z\)<1\.4\)\{n\.visible=false/);
 });
 
+test('chapter-entry cinematics do not consume the later boss-reveal cutscene key', () => {
+  assert.match(js, /function chapter\(n\)[\s\S]*?if\(n>0\)startCinematic\('chapter'\)/);
+  assert.doesNotMatch(js, /startCinematic\(n>=4\?'boss':'chapter'\)/);
+  assert.match(js, /function startBoss\(\)[\s\S]*?\['Fight',\(\)=>startCinematic\('boss'\)\]/);
+});
+
 test('Eli mimic boss cinematic frames and animates Eli rather than the Pale Mother', () => {
   assert.match(js, /if\(kind==='boss'&&ch===4\)eliAnim\(\)/);
   assert.match(js, /kind==='boss'&&ch===4&&eliBody&&eliBody\.visible/);
