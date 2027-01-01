@@ -849,8 +849,8 @@ for(var s2=-1;s2<=1;s2+=2){
 for(var q=0;q<6;q++){var sp=new T.Mesh(new T.ConeGeometry(.05+.02*(q%2),.42+(q%3)*.12,5),silk);
   sp.position.set(Math.sin(q*1.3)*.15,1.35+q*.17,-.3);sp.rotation.x=-.95;mom.add(sp);spine2.push(sp)}
 
-var last=performance.now(),T0=0;
-function tick(){var now=performance.now();T0+=(now-last)*.001;last=now;
+var last=performance.now(),T0=0,step=1000/(mobileGPU?30:60);
+function tick(){var now=performance.now(),elapsed=now-last;if(elapsed>=step){T0+=elapsed*.001;last=now;
   if(mom.visible){var t=T0;
     var beat=Math.sin(t*5.8)*.48+Math.sin(t*2.1)*.12;
     hw[0].rotation.y=-.42-beat*.26;hw[1].rotation.y=.42+beat*.26;
@@ -859,6 +859,7 @@ function tick(){var now=performance.now();T0+=(now-last)*.001;last=now;
     sails[0].rotation.y=-.22-Math.sin(t*1.1)*.03;sails[1].rotation.y=.22+Math.sin(t*1.1)*.03;
     for(var i=0;i<spine2.length;i++){var o=spine2[i];if(o.length){o[1].rotation.x=.12+Math.sin(t*1.9+i)*.06}}
   }
-  requestAnimationFrame(tick)}
+}
+requestAnimationFrame(tick)}
 tick();
 }catch(e){}})();
