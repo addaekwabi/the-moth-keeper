@@ -2,7 +2,7 @@
 
 Date: 2027-01-01
 Branch: `integration/definitive-moth-keeper`
-Latest CI-tested gameplay/test commit: `1589f7bb8b1e45484fd95a7bd13e8d293eba0e40`
+Latest CI-tested gameplay/test commit: `84f2dfb0260b3c9adb49ab185a990990025c1857`
 
 ## Implemented in this integration pass
 
@@ -16,18 +16,19 @@ Latest CI-tested gameplay/test commit: `1589f7bb8b1e45484fd95a7bd13e8d293eba0e40
 - Deferred the ordered Three.js, audio, model-data and gameplay scripts. Classic deferred scripts preserve dependency execution order while allowing HTML parsing to continue.
 - Added a CDN preconnect and preloaded the scene's seven small PBR texture files so they can download while scripts are being fetched.
 - Corrected all three boss objective descriptions to match their actual mechanics: thread proximity, crouch-and-freeze stealth, and hanging-light proximity.
-- Fixed the Eli mimic reveal cinematic: it now stages and animates the Eli-shaped creature instead of accidentally framing the Pale Mother.
+- Separated chapter-entry scenes from actual boss reveals, so the chapter transition no longer consumes the boss cutscene's seen flag.
+- Fixed the Eli mimic reveal cinematic: it now stages and animates the Eli-shaped creature instead of accidentally framing the Pale Mother. Boss reveal keys are versioned so existing saves receive the corrected scenes.
 - Added the existing Eli mimic voice line to the reveal cue, reusing the shipped audio bundle without generating or uploading new voice assets.
 - Made controller labels and the in-game control legend reflect PlayStation vs Xbox layouts and custom remaps; duplicate remaps are rejected and the legend refreshes immediately.
 - Throttled the secondary moth-detail animation to the same 30 FPS mobile / 60 FPS desktop target, and kept the optional FPS counter updating on the title screen.
-- Expanded automated regression coverage for FPS thresholds, controller visibility/confirmation/remapping, mobile orientation controls, boss objective wording, deferred script order and texture preloads.
+- Expanded 21 automated regression tests covering FPS thresholds, controller visibility/confirmation/remapping, mobile orientation controls, boss objectives and cinematics, deferred script order, local asset existence and texture preloads.
 
 ## Automated verification
 
-- GitHub Actions run: [run 53188064732](https://github.com/addaekwabi/the-moth-keeper/actions/runs/53188064732) — completed successfully.
+- GitHub Actions run: [run 53188299796](https://github.com/addaekwabi/the-moth-keeper/actions/runs/53188299796) — completed successfully; 21 regression tests passed.
 - `node --check js/part1.js`: passed.
 - `npm test`: passed.
-- Vercel preview: [open the integration build](https://the-moth-keeper-upgrade-et96dvcei-addaekwabis-projects.vercel.app) — deployment state READY; root page returned HTTP 200.
+- Vercel preview: [open the integration build](https://the-moth-keeper-upgrade-rc7hr0mxn-addaekwabis-projects.vercel.app) — deployment state READY; root page returned HTTP 200.
 - Static asset smoke: `css/game.css`, `js/part1.js`, all four existing audio/monster JS bundles, `assets/tex/wall_c.jpg`, and `assets/models/mom.glb` each returned HTTP 200 with expected content types.
 - This is a deployment/asset-fetch check, not an interactive gameplay test. No browser gameplay, visual fidelity, or FPS result is claimed.
 
