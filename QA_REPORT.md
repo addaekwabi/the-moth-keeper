@@ -2,7 +2,7 @@
 
 Date: 2027-01-01
 Branch: `integration/definitive-moth-keeper`
-Latest CI-tested gameplay/test commit: `04e9e01fac35a74d9b75ba88b0b0798d3e3d2f07`
+Latest CI-tested gameplay/test commit: `1589f7bb8b1e45484fd95a7bd13e8d293eba0e40`
 
 ## Implemented in this integration pass
 
@@ -18,14 +18,16 @@ Latest CI-tested gameplay/test commit: `04e9e01fac35a74d9b75ba88b0b0798d3e3d2f07
 - Corrected all three boss objective descriptions to match their actual mechanics: thread proximity, crouch-and-freeze stealth, and hanging-light proximity.
 - Fixed the Eli mimic reveal cinematic: it now stages and animates the Eli-shaped creature instead of accidentally framing the Pale Mother.
 - Added the existing Eli mimic voice line to the reveal cue, reusing the shipped audio bundle without generating or uploading new voice assets.
+- Made controller labels and the in-game control legend reflect PlayStation vs Xbox layouts and custom remaps; duplicate remaps are rejected and the legend refreshes immediately.
+- Throttled the secondary moth-detail animation to the same 30 FPS mobile / 60 FPS desktop target, and kept the optional FPS counter updating on the title screen.
 - Expanded automated regression coverage for FPS thresholds, controller visibility/confirmation/remapping, mobile orientation controls, boss objective wording, deferred script order and texture preloads.
 
 ## Automated verification
 
-- GitHub Actions run: [run 53187577784](https://github.com/addaekwabi/the-moth-keeper/actions/runs/53187577784) — completed successfully.
+- GitHub Actions run: [run 53188064732](https://github.com/addaekwabi/the-moth-keeper/actions/runs/53188064732) — completed successfully.
 - `node --check js/part1.js`: passed.
 - `npm test`: passed.
-- Vercel preview: [open the integration build](https://the-moth-keeper-upgrade-2pz1e3key-addaekwabis-projects.vercel.app) — deployment state READY; root page returned HTTP 200.
+- Vercel preview: [open the integration build](https://the-moth-keeper-upgrade-et96dvcei-addaekwabis-projects.vercel.app) — deployment state READY; root page returned HTTP 200.
 - Static asset smoke: `css/game.css`, `js/part1.js`, all four existing audio/monster JS bundles, `assets/tex/wall_c.jpg`, and `assets/models/mom.glb` each returned HTTP 200 with expected content types.
 - This is a deployment/asset-fetch check, not an interactive gameplay test. No browser gameplay, visual fidelity, or FPS result is claimed.
 
