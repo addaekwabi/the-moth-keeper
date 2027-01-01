@@ -135,6 +135,6 @@ test('gamepad remapping rejects duplicate button assignments', () => {
 test('default gamepad actions match the on-screen Xbox/PlayStation help and respect remapping', () => {
   assert.match(js, /const padBindings=\{interact:0,crouch:1,light:3,pause:9,sprint:4,fire:7,breath:10\}/);
   assert.match(js, /if\(edge\(padBindings\.interact\)\)\{interactDoor\(\)/);
-  assert.match(js, /X \/ A INTERACT/);
-  assert.match(js, /LB RUN  ·  L3 TOGGLE BREATH  ·  RT FLARE  ·  START PAUSE/);
+  assert.match(js, /padName\(padBindings\.interact\)\+' INTERACT/);
+  assert.match(js, /padName\(padBindings\.fire\)\+' FLARE/);
 });
