@@ -45,3 +45,8 @@ test('low-end mobile fallback only drops shadows after sustained pressure at min
   assert.match(js, /r\.shadowMap\.enabled=false;sun\.castShadow=false;dust\.visible=false/);
   assert.match(js, /MEASURING  ·  '\+\(mobileGPU\?30:60\)\+' FPS TARGET/);
 });
+
+test('default gamepad help matches the actual Xbox/standard button mapping', () => {
+  assert.match(js, /const padBindings=\{interact:2,crouch:1,light:3,pause:9,sprint:4,fire:7,breath:10\}/);
+  assert.match(js, /LB RUN  ·  L3 TOGGLE BREATH  ·  RT FLARE  ·  START PAUSE/);
+});
