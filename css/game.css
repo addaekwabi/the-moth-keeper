@@ -81,3 +81,9 @@ canvas{filter:saturate(1.07) contrast(1.04)}
 #hp{border-radius:8px!important;box-shadow:0 2px 10px #0008,inset 0 0 0 1px #ffffff22}
 #stars{filter:drop-shadow(0 2px 6px #000)}
 #goal{backdrop-filter:blur(4px);border-radius:0 10px 10px 0}
+
+/* build 12: touch targets + pausemenu controller focus */
+.pb{touch-action:manipulation;-webkit-tap-highlight-color:transparent;min-height:52px}
+.card.panel .panel-list button{min-height:52px}
+#pausemenu .pb.controller-focused{outline:3px solid #ffe0a0!important;outline-offset:3px;background:#e8b25a!important;color:#17120a!important;box-shadow:0 0 0 5px #e8b25a44,0 0 22px #e8b25a99}
+#pausebtn{touch-action:manipulation}
