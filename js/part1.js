@@ -474,9 +474,19 @@ playTrack();loadExtra();if(chaseGain){const run=(hunting||boss)&&!holding&&calm<
 if((note2-=dt)<0&&level&&(hunting||boss||!track)){const fast=hunting||boss;note2=fast?.42:2.6;const f=fast?[73.4,73.4,77.8,69.3][Math.random()*4|0]:[220,261.6,311.1,329.6,207.7][Math.random()*5|0],o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime,len=fast?.35:3.5;o.type=fast?'sawtooth':'sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(fast?.12:.09,t+(fast?.02:.6));g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g);g.connect(music);o.start(t);o.stop(t+len)}}
 let chase=null,chaseT=0,lift=0;
 function route(dt){if((chaseT-=dt)<0&&(!chase||Math.hypot(P.x-chase.x,P.z-chase.z)>1.5||Math.abs(P.y-chase.y)>1)||!chase){chaseT=.7;const keep=field;buildField([P.x,P.y,P.z]);chase=field;chase.x=P.x;chase.y=P.y;chase.z=P.z;field=keep}const keep=field;field=chase;const p=pathFrom(mom.position.x,mom.position.y,mom.position.z,2);field=keep;const q=p[p.length-1];return q?[q[0],isStair(q[0],q[2])?Math.max(0,Math.min(H,(-2-q[2])/10*H)):q[1]*H,q[2]]:null}
-function pauseMenu(){if(paused||over)return;paused=true;hush();if(AC)AC.suspend();const p=document.createElement('div');p.className='card in';p.innerHTML='<small>PAUSED</small>';const add=(t,fn)=>{const b=document.createElement('button');b.textContent=t();b.onclick=()=>{fn();b.textContent=t()};p.appendChild(b)};
-const save=()=>{try{localStorage.setItem('moth-sens',sens);localStorage.setItem('moth-lefty',lefty?'1':'0')}catch(e){}document.body.classList.toggle('lefty',lefty)};
-add(()=>'Look speed: '+Math.round(sens*100)+'%',()=>{sens=sens>=1.75?.5:sens+.25;save()});add(()=>lefty?'Left-handed':'Right-handed',()=>{lefty=!lefty;save()});add(()=>'Controller: '+(padConnected?'connected':'not connected'),()=>{});const remap=(key,label)=>{const b=document.createElement('button');b.dataset.padAction=key;b.dataset.padLabel=label;b.textContent=label+': button '+padBindings[key];b.onclick=()=>{pendingRemap=key;b.textContent=label+': press a button…';note('Press a controller button for '+label)};p.appendChild(b)};remap('interact','Interact');remap('crouch','Crouch');remap('light','Flashlight');remap('pause','Pause');remap('sprint','Sprint');remap('fire','Flare');remap('breath','Hold breath');add(()=>'Settings',settings);add(()=>'Main menu',()=>location.reload());add(()=>'Resume',()=>{p.remove();paused=false;if(AC)AC.resume()});document.body.appendChild(p)}
+function pauseMenu(){if(paused||over)return;paused=true;hush();if(AC)AC.suspend();
+const p=document.createElement('div');p.id='pausemenu';p.className='pause';
+let lvl='';try{if(typeof LEVELS!=='undefined'&&typeof ch==='number'&&LEVELS[ch])lvl=LEVELS[ch]}catch(e){}
+p.innerHTML='<div class="pause-panel"><div class="pause-top"><span class="pause-brand">THE MOTH KEEPER</span><span class="pause-lvl">'+lvl+'</span></div><h2 class="pause-title">Paused</h2><div class="pause-rule"></div><div class="pause-list"></div><div class="pause-foot">Esc or P to resume</div></div>';
+const list=p.querySelector('.pause-list');
+function close(){p.remove();paused=false;if(AC)AC.resume();document.removeEventListener('keydown',esc)}
+function esc(e){if(e.key==='Escape'||e.key==='p'||e.key==='P'){e.preventDefault();close()}}
+const add=(label,fn,cls)=>{const b=document.createElement('button');b.className='pb '+(cls||'');b.textContent=label;b.onclick=()=>{try{sound()}catch(e){}fn()};list.appendChild(b);return b};
+add('Resume',close,'primary');
+add('Settings',settings);
+add('Main menu',()=>location.reload(),'ghost');
+document.addEventListener('keydown',esc);
+document.body.appendChild(p)}
 let mood=6,hunting=false,wind=0,step2=0;
 function note(t){const e=document.createElement('div');e.textContent=t;e.className='note';document.body.appendChild(e);setTimeout(()=>e.remove(),2200)}
 let gun=false,kick=0,raise=0;
@@ -551,7 +561,8 @@ function bossAttack(dt,moving){if(!boss){warn=0;atk=6;return}if(warn>0){if((warn
 // settings, level select and gamepad options
 let rumble=0;const OPT={volume:1,subs:1,fps:0,quality:2,dead:.18,vib:1};try{Object.assign(OPT,JSON.parse(localStorage.getItem('moth-opt')||'{}'))}catch(e){}
 function applyOpt(){volume=OPT.volume;if(out)out.gain.value=volume;sub.style.display=OPT.subs?'':'none';const f=document.getElementById('performance-hud');if(f)f.style.display=OPT.fps?'':'none';try{fpsBox.style.display=OPT.fps?'':'none'}catch(e){}try{localStorage.setItem('moth-opt',JSON.stringify(OPT))}catch(e){}}
-function panel(title){const p=document.createElement('div');p.className='card in grid';p.innerHTML='<small>'+title+'</small>';document.body.appendChild(p);p.add=(t,fn)=>{const b=document.createElement('button'),label=()=>typeof t==='function'?t():t;b.textContent=label();b.onclick=()=>{sound();fn(b);if(b.isConnected)b.textContent=label()};p.appendChild(b);return b};return p}
+function panel(title){const p=document.createElement('div');p.className='card in grid panel';p.innerHTML='<div class="panel-head"><small>'+title+'</small></div><div class="panel-list"></div>';const list=p.querySelector('.panel-list');document.body.appendChild(p);
+p.add=(t,fn)=>{const b=document.createElement('button'),label=()=>typeof t==='function'?t():t;b.textContent=label();b.onclick=()=>{try{sound()}catch(e){}fn(b);if(b.isConnected)b.textContent=label()};list.appendChild(b);return b};return p}
 const step=(k,list)=>()=>{OPT[k]=list[(list.indexOf(OPT[k])+1)%list.length];applyOpt()},pct=v=>Math.round(v*100)+'%';
 function settings(){const p=panel('SETTINGS');p.add(()=>'Volume: '+pct(OPT.volume),step('volume',[1,.7,.4,0]));p.add(()=>'Subtitles: '+(OPT.subs?'on':'off'),step('subs',[1,0]));p.add(()=>'FPS counter: '+(OPT.fps?'on':'off'),step('fps',[1,0]));p.add(()=>'Graphics: '+(OPT.quality===2?'high':'performance'),step('quality',[2,1]));
 p.add(()=>'Stick dead zone: '+pct(OPT.dead),step('dead',[.1,.18,.28]));p.add(()=>'Vibration: '+(OPT.vib?'on':'off'),step('vib',[1,0]));p.add('Remap controller',remap);p.add('Back',()=>p.remove())}

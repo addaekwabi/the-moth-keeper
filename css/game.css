@@ -56,3 +56,28 @@ html body #menu button:first-of-type{min-width:190px;height:76px;font-size:22px!
 
 /* build 6: light colour grade */
 canvas{filter:saturate(1.07) contrast(1.04)}
+
+/* build 11: real pause menu, settings panel and HUD polish */
+.card.panel{background:radial-gradient(circle at 50% 30%,#120e1be6,#030208f6 70%)!important;justify-content:center!important}
+.card.panel .panel-head{width:100%;max-width:440px;margin-bottom:6px}
+.card.panel small{display:block;font:800 11px system-ui!important;letter-spacing:.3em!important;color:#e8b25a!important;margin:0 0 14px!important}
+.card.panel .panel-list{width:100%;max-width:440px;display:flex;flex-direction:column;gap:10px}
+.card.panel .panel-list button{width:100%!important;max-width:none!important;margin:0!important;text-align:left;padding:14px 16px!important;border-radius:12px!important;border:1px solid #ffffff1c!important;background:#ffffff0c!important;color:#f3e6c4!important;font:700 15px system-ui!important;letter-spacing:.03em}
+.card.panel .panel-list button:active,.card.panel .panel-list button:focus-visible{border-color:#e8b25a!important;background:#e8b25a24!important}
+#pausemenu.pause{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:18px;background:radial-gradient(circle at 50% 38%,#120e1bcc,#020106f4 72%);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);animation:pausefade .18s ease-out}
+@keyframes pausefade{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
+.pause-panel{width:min(440px,94vw);max-height:92vh;overflow:auto;padding:24px 24px 16px;border:1px solid #e8b25a55;border-radius:20px;background:linear-gradient(180deg,#171222f2,#0a0812fa);box-shadow:0 30px 90px #000d,inset 0 1px 0 #ffffff12}
+.pause-top{display:flex;justify-content:space-between;align-items:center;gap:10px;font:800 10px system-ui;letter-spacing:.26em;text-transform:uppercase;color:#e8b25a}
+.pause-lvl{color:#8b8296;letter-spacing:.1em;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pause-title{margin:14px 0 0;font:900 clamp(36px,9vw,52px)/1 Georgia,"Times New Roman",serif;letter-spacing:.01em;color:#f3e6c4;text-shadow:0 2px 24px #e8b25a22}
+.pause-rule{height:1px;margin:16px 0 4px;background:linear-gradient(90deg,#e8b25a,#e8b25a00)}
+.pause-list{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.pb{width:100%;text-align:left;padding:15px 17px;border-radius:13px;border:1px solid #ffffff1c;background:#ffffff0b;color:#f3e6c4;font:700 16px system-ui;letter-spacing:.05em;cursor:pointer;transition:transform .08s,border-color .12s,background .12s}
+.pb:hover,.pb:focus-visible{outline:none;border-color:#e8b25a;background:#e8b25a1f}
+.pb:active{transform:scale(.985)}
+.pb.primary{background:linear-gradient(96deg,#a3161f,#5c0b12 85%);border-color:#ffd98a80;font-size:17px;letter-spacing:.09em}
+.pb.ghost{color:#b6afc4;font-weight:600;background:transparent}
+.pause-foot{margin-top:14px;text-align:center;font:600 11px system-ui;color:#7d7689;letter-spacing:.1em}
+#hp{border-radius:8px!important;box-shadow:0 2px 10px #0008,inset 0 0 0 1px #ffffff22}
+#stars{filter:drop-shadow(0 2px 6px #000)}
+#goal{backdrop-filter:blur(4px);border-radius:0 10px 10px 0}
