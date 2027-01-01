@@ -44,6 +44,12 @@ test('controller navigation includes pause menu and cinematic UI', () => {
   assert.match(js, /if\(edge\(0\)\|\|edge\(2\)\)\{uiFocusedButton\.click\(\)/);
 });
 
+test('mobile layout provides a landscape prompt and compact landscape action controls', () => {
+  assert.match(css, /@media\s*\(orientation:\s*portrait\)\s*and\s*\(pointer:\s*coarse\)\s*\{#turn\{display:flex\}/);
+  assert.match(css, /@media\s*\(orientation:\s*landscape\)\s*and\s*\(max-height:\s*520px\)/);
+  for (const id of ['#x136', '#x194', '#x252', '#x310', '#x366']) assert.ok(css.includes(id), `missing mobile action control style: ${id}`);
+});
+
 test('mobile and desktop FPS targets match the actual frame scheduler', () => {
   assert.match(js, /1000\/\(mobileGPU\?30:60\)/);
   assert.match(js, /target=mobileGPU\?30:60,stable=fps>=target/);
