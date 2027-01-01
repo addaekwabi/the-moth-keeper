@@ -774,3 +774,16 @@ set(oak,'assets/tex/wood_c.jpg','assets/tex/wood_n.jpg',.5);
 set(walnut,'assets/tex/wood_c.jpg','assets/tex/wood_n.jpg',.5,0x7a5a40);
 set(marble,'assets/tex/marble_c.jpg',null,.5);
 }catch(e){}})();
+
+/* build 8: tiled floors */
+;(function(){try{
+var L=new T.TextureLoader();
+function L2(u,srgb){var t=L.load(u);t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=Math.min(8,r.capabilities.getMaxAnisotropy());if(srgb)t.encoding=T.sRGBEncoding;return t}
+function set(m,c,n,rep,tint){if(!m)return;var cm=L2(c,true),nm=n?L2(n,false):null;
+if(rep){cm.repeat.set(rep,rep);if(nm)nm.repeat.set(rep,rep)}
+m.map=cm;m.color.set(tint||0xffffff);m.bumpMap=null;
+if(nm){m.normalMap=nm;m.normalScale=new T.Vector2(1,1)}
+m.needsUpdate=true}
+set(tile,'assets/tex/tile_c.jpg','assets/tex/tile_n.jpg',.5);
+set(hallTile,'assets/tex/tile_c.jpg','assets/tex/tile_n.jpg',.5,0xf0eadc);
+}catch(e){}})();
