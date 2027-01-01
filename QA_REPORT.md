@@ -28,8 +28,8 @@ Latest CI-tested gameplay/test commit: `84f2dfb0260b3c9adb49ab185a990990025c1857
 - GitHub Actions run: [run 53188299796](https://github.com/addaekwabi/the-moth-keeper/actions/runs/53188299796) — completed successfully; 21 regression tests passed.
 - `node --check js/part1.js`: passed.
 - `npm test`: passed.
-- Vercel preview: [open the integration build](https://the-moth-keeper-upgrade-rc7hr0mxn-addaekwabis-projects.vercel.app) — deployment state READY; root page returned HTTP 200.
-- Static asset smoke: `css/game.css`, `js/part1.js`, all four existing audio/monster JS bundles, `assets/tex/wall_c.jpg`, and `assets/models/mom.glb` each returned HTTP 200 with expected content types.
+- Vercel preview: [open the integration build](https://the-moth-keeper-upgrade-ofeqdghgy-addaekwabis-projects.vercel.app) — deployment state READY; root page returned HTTP 200.
+- Static asset smoke: the root page, CSS, gameplay JS, all four existing audio/monster JS bundles and all seven preloaded texture files (14 URLs total) returned HTTP 200 with expected content types. The separate `mom.glb` was also fetched and inspected for metadata.
 - This is a deployment/asset-fetch check, not an interactive gameplay test. No browser gameplay, visual fidelity, or FPS result is claimed.
 
 ## Not yet verified
