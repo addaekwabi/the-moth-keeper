@@ -2,8 +2,8 @@
 
 Date: 2027-01-01
 Branch: `integration/definitive-moth-keeper`
-Latest branch commit: `b6ade3f159889788886061ea5e0bbb08935e75d9`
-Latest gameplay/test commit: `8a433ce86aef58ba72c379887eef4732bbd578b9`
+Latest branch commit: `f74448194d7122e27053396baa64b3e517c70f9d`
+Latest gameplay/test commit: `3e8b8560da2c944d6cb6e5c9cec1c8cb81a2d342`
 
 ## Implemented in this integration pass
 
@@ -19,10 +19,10 @@ Latest gameplay/test commit: `8a433ce86aef58ba72c379887eef4732bbd578b9`
 
 ## Automated verification
 
-- GitHub Actions run: [run 53186114005](https://github.com/addaekwabi/the-moth-keeper/actions/runs/53186114005) — completed successfully.
+- GitHub Actions run: [run 53186651855](https://github.com/addaekwabi/the-moth-keeper/actions/runs/53186651855) — completed successfully.
 - `node --check js/part1.js`: passed.
 - `npm test`: passed.
-- Vercel preview: [open the integration build](https://the-moth-keeper-upgrade-8vpfua1qv-addaekwabis-projects.vercel.app) — deployment state READY; root page returned HTTP 200.
+- Vercel preview: [open the integration build](https://the-moth-keeper-upgrade-16e6y0jre-addaekwabis-projects.vercel.app) — deployment state READY; root page returned HTTP 200.
 - Static asset smoke: `css/game.css`, `js/part1.js`, all four existing audio/monster JS bundles, `assets/tex/wall_c.jpg`, and `assets/models/mom.glb` each returned HTTP 200 with expected content types.
 - This is a deployment/asset-fetch check, not an interactive gameplay test. No browser gameplay, visual fidelity, or FPS result is claimed.
 
