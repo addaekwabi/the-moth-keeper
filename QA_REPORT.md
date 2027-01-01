@@ -2,7 +2,7 @@
 
 Date: 2027-01-01
 Branch: `integration/definitive-moth-keeper`
-Latest CI-tested gameplay/test commit: `84f2dfb0260b3c9adb49ab185a990990025c1857`
+Latest CI-tested gameplay/test commit: `9df0cea4fd8a7e1b70ae4461b7775f6ffcff79a1`
 
 ## Implemented in this integration pass
 
@@ -21,11 +21,11 @@ Latest CI-tested gameplay/test commit: `84f2dfb0260b3c9adb49ab185a990990025c1857
 - Added the existing Eli mimic voice line to the reveal cue, reusing the shipped audio bundle without generating or uploading new voice assets.
 - Made controller labels and the in-game control legend reflect PlayStation vs Xbox layouts and custom remaps; duplicate remaps are rejected and the legend refreshes immediately.
 - Throttled the secondary moth-detail animation to the same 30 FPS mobile / 60 FPS desktop target, and kept the optional FPS counter updating on the title screen.
-- Expanded 21 automated regression tests covering FPS thresholds, controller visibility/confirmation/remapping, mobile orientation controls, boss objectives and cinematics, deferred script order, local asset existence and texture preloads.
+- Expanded 22 automated regression tests covering FPS thresholds, controller visibility/confirmation/remapping, mobile orientation controls, boss objectives and cinematics, deferred script order, local asset existence and texture preloads.
 
 ## Automated verification
 
-- GitHub Actions run: [run 53188299796](https://github.com/addaekwabi/the-moth-keeper/actions/runs/53188299796) — completed successfully; 21 regression tests passed.
+- GitHub Actions run: [run 53188715373](https://github.com/addaekwabi/the-moth-keeper/actions/runs/53188715373) — completed successfully; 22 regression tests passed.
 - `node --check js/part1.js`: passed.
 - `npm test`: passed.
 - Vercel preview: [open the integration build](https://the-moth-keeper-upgrade-ofeqdghgy-addaekwabis-projects.vercel.app) — deployment state READY; root page returned HTTP 200.
