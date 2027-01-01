@@ -2,7 +2,7 @@
 
 Use the preview build, not the production URL. Record each item as PASS, FAIL or NOT TESTED. Do not infer a pass from the automated checks.
 
-Preview: https://the-moth-keeper-upgrade-r7hlynw4w-addaekwabis-projects.vercel.app
+Preview: https://the-moth-keeper-upgrade-git-integra-801112-addaekwabis-projects.vercel.app
 
 ## Device and startup
 - [ ] Open on Android in landscape; confirm the game fills the screen and touch controls stay inside safe areas.
