@@ -410,10 +410,16 @@ let fear,goal,meter,lamp,hp=100,hurt,held=0,shake=0,lightOn=true;let padHelp=nul
 let cutsceneState=null,cutsceneOverlay=null;
 function startCinematic(kind='story'){
  if(cutsceneState||!horror)return;
+ if(kind==='boss'&&ch===4)eliAnim();
  const seenKey=kind==='opening'?'moth-cutscene-opening':kind==='boss'?'moth-cutscene-boss-'+ch:'moth-cutscene-level-'+ch;try{if(localStorage.getItem(seenKey)==='1')return}catch(e){}
  const t=performance.now(),px=P.x,py=P.y,pz=P.z,sy=Math.sin(yaw),cy=Math.cos(yaw);
- const focus=(kind==='boss'&&mom.visible)?[mom.position.x,mom.position.y+1.7,mom.position.z]:[px,py+1.35,pz-2];
- const points=kind==='boss'&&ch===2&&worm.visible?[
+ const focus=kind==='boss'&&ch===4&&eliBody&&eliBody.visible?[eliBody.position.x,eliBody.position.y+1.2,eliBody.position.z]:kind==='boss'&&mom.visible?[mom.position.x,mom.position.y+1.7,mom.position.z]:[px,py+1.35,pz-2];
+ const points=kind==='boss'&&ch===4&&eliBody&&eliBody.visible?[
+  {p:[eliBody.position.x+4,eliBody.position.y+2.2,eliBody.position.z+5],look:[eliBody.position.x,eliBody.position.y+1.1,eliBody.position.z]},
+  {p:[eliBody.position.x+2.4,eliBody.position.y+1.7,eliBody.position.z+2.5],look:[eliBody.position.x,eliBody.position.y+1.35,eliBody.position.z]},
+  {p:[eliBody.position.x-1.7,eliBody.position.y+1.6,eliBody.position.z+2],look:[eliBody.position.x,eliBody.position.y+1.3,eliBody.position.z]},
+  {p:[eliBody.position.x-3,eliBody.position.y+2,eliBody.position.z-1.5],look:[eliBody.position.x,eliBody.position.y+1.2,eliBody.position.z]}
+ ]:kind==='boss'&&ch===2&&worm.visible?[
   {p:[worm.position.x+5,worm.position.y+2.6,worm.position.z+5],look:[worm.position.x,worm.position.y+.2,worm.position.z]},
   {p:[worm.position.x+2.7,worm.position.y+1.7,worm.position.z+3],look:[worm.position.x+.2,worm.position.y+.25,worm.position.z]},
   {p:[worm.position.x-2,worm.position.y+1.4,worm.position.z+2],look:[worm.position.x,worm.position.y+.3,worm.position.z]},
