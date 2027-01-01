@@ -458,6 +458,7 @@ function updateCinematic(now){
  cam.position.set(...a.p.map((v,k)=>mix(v,b.p[k])));
  const target=a.look.map((v,k)=>mix(v,b.look[k]));cam.lookAt(...target);
  if(kindIsBoss(q)&&mom.visible){const t=now*.001;mom.rotation.y+=(Math.atan2(q.px-mom.position.x,q.pz-mom.position.z)-mom.rotation.y)*.045;momHead.rotation.z=Math.sin(t*1.3)*.08;wingsM[0].rotation.y=-.35-Math.sin(t*5.4)*.48;wingsM[1].rotation.y=.35+Math.sin(t*5.4)*.48;mom.rotation.z=Math.sin(t*1.1)*.025}
+ if(q.kind==='boss'&&ch===4&&eliBody&&eliBody.visible){const t=now*.001,face=Math.atan2(q.px-eliBody.position.x,q.pz-eliBody.position.z);eliBody.rotation.y+=(face-eliBody.rotation.y)*.045;eliBody.head.rotation.z=Math.sin(t*1.7)>.72?.72:Math.sin(t*2.3)*.06;eliBody.limbs.forEach((l,i)=>{const swing=Math.sin(t*6+(i>1?Math.PI:0));l.rotation.x=(i%2?-.35:0)+swing*(i%2?.32:.12)})}
  if(q.kind==='boss'&&ch===2&&worm.visible){const t=now*.001;worm.children.forEach((part,i)=>{const wave=t*3.1-i*.62;part.position.y=Math.sin(wave)*.17+(i>5?(i-5)*.25*Math.max(0,Math.sin(t*.85)):0);part.position.z=Math.sin(t*1.65-i*.55)*.22;part.rotation.z=Math.sin(wave)*.12;part.rotation.y=Math.sin(t*1.4-i*.38)*.1});worm.rotation.y=Math.sin(t*.7)*.16;wormJaws.forEach((jaw,i)=>{jaw.rotation.x=Math.sin(t*7+i)*.22;jaw.rotation.z=-.9+Math.sin(t*5+i)*.08})}
  r.render(scene,cam);drawHands();fpsTick();
  if(u>=1)q.finish();
