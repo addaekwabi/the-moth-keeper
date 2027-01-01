@@ -2,8 +2,8 @@
 
 Date: 2027-01-01
 Branch: `integration/definitive-moth-keeper`
-Latest branch commit: `01c6cbc8bf158f36f472ae166ae30f37d1fc0f99`
-Latest gameplay/test commit: `01c6cbc8bf158f36f472ae166ae30f37d1fc0f99`
+Latest branch commit: `058f4c8e4e4e920044a755c04884e09e285dd985`
+Latest gameplay/test commit: `f19b27d6c4b7a6f0ff66b9371f40dab0c6c83e03`
 
 ## Implemented in this integration pass
 
@@ -13,6 +13,7 @@ Latest gameplay/test commit: `01c6cbc8bf158f36f472ae166ae30f37d1fc0f99`
 - Kept the low-end mobile fallback conservative: real-time shadows and dust are disabled only after the mobile path reaches minimum render scale and remains below 29 FPS for two consecutive samples.
 - Improved gamepad menu focus so collapsed/zero-size buttons are excluded from navigation, and added a visible focus treatment across title, dialogue, settings and cinematic buttons. A/X confirmation remains supported, and pause-menu and cinematic controls remain in the controller focus roots.
 - Corrected gameplay interaction to use the standard A/Cross button by default and removed the hard-coded X fallback that previously bypassed a user's remapped interaction button.
+- Prevented users from assigning the same physical gamepad button to multiple gameplay actions, which could previously trigger conflicting actions.
 - Deferred the ordered Three.js, audio, model-data and gameplay scripts. Classic deferred scripts preserve dependency execution order while allowing HTML parsing to continue.
 - Added a CDN preconnect and preloaded the scene's seven small PBR texture files so they can download while scripts are being fetched.
 - Corrected the Pale Mother objective wording so it matches the actual three hanging light markers the player must collect.
@@ -20,10 +21,10 @@ Latest gameplay/test commit: `01c6cbc8bf158f36f472ae166ae30f37d1fc0f99`
 
 ## Automated verification
 
-- GitHub Actions run: [run 53186947486](https://github.com/addaekwabi/the-moth-keeper/actions/runs/53186947486) — completed successfully.
+- GitHub Actions run: [run 53187054855](https://github.com/addaekwabi/the-moth-keeper/actions/runs/53187054855) — completed successfully.
 - `node --check js/part1.js`: passed.
 - `npm test`: passed.
-- Vercel preview: [open the integration build](https://the-moth-keeper-upgrade-gr1r4zdtt-addaekwabis-projects.vercel.app) — deployment state READY; root page returned HTTP 200.
+- Vercel preview: [open the integration build](https://the-moth-keeper-upgrade-pvnwbpb8g-addaekwabis-projects.vercel.app) — deployment state READY; root page returned HTTP 200.
 - Static asset smoke: `css/game.css`, `js/part1.js`, all four existing audio/monster JS bundles, `assets/tex/wall_c.jpg`, and `assets/models/mom.glb` each returned HTTP 200 with expected content types.
 - This is a deployment/asset-fetch check, not an interactive gameplay test. No browser gameplay, visual fidelity, or FPS result is claimed.
 
