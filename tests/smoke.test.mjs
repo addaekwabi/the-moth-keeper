@@ -77,6 +77,8 @@ test('Eli mimic boss cinematic frames and animates Eli rather than the Pale Moth
   assert.match(js, /kind==='boss'&&ch===4&&eliBody&&eliBody\.visible/);
   assert.match(js, /q\.kind==='boss'&&ch===4&&eliBody&&eliBody\.visible/);
   assert.match(js, /eliBody\.head\.rotation\.z=/);
+  assert.match(js, /if\(b===4&&eliBody\)\{const stalk=Math\.sin\(T0\*5\.5\)/);
+  assert.match(js, /eliBody\.limbs\.forEach\(\(l,i\)=>/);
 });
 
 test('story, checkpoint, survival and cinematic systems remain present', () => {
