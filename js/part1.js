@@ -788,24 +788,58 @@ set(tile,'assets/tex/tile_c.jpg','assets/tex/tile_n.jpg',.5);
 set(hallTile,'assets/tex/tile_c.jpg','assets/tex/tile_n.jpg',.5,0xf0eadc);
 }catch(e){}})();
 
-/* build 9: optional rigged character for mom, enable with ?char=1 (phase 2 trial) */
+/* build 10: the moth — extended silhouette and animation (hind wings, antennae, mantle, spines) */
 ;(function(){try{
-if(!/[?&]char=1/.test(location.search)||!T.GLTFLoader)return;
-new T.GLTFLoader().load('assets/models/mom.glb',function(g){try{
-var root=g.scene,box=new T.Box3().setFromObject(root),h=box.max.y-box.min.y||1;
-root.scale.setScalar(1.72/h);box.setFromObject(root);root.position.y=-box.min.y;
-for(var i=0;i<mom.children.length;i++)mom.children[i].visible=false;
-mom.add(root);
-var mx=new T.AnimationMixer(root);
-function A(n){var c=g.animations.find(function(a){return a.name===n})||g.animations[0];return mx.clipAction(c)}
-var ai=A('Idle'),aw=A('Walk'),ar=A('Run');
-ai.play();aw.play();ar.play();aw.weight=0;ar.weight=0;
-var lx=mom.position.x,lz=mom.position.z,sp=0,last=performance.now();
-function tick(){var now=performance.now(),dt=Math.min(.05,(now-last)/1000);last=now;
-var d=Math.hypot(mom.position.x-lx,mom.position.z-lz);lx=mom.position.x;lz=mom.position.z;
-var tgt=Math.min(1,d*40);sp+=(tgt-sp)*Math.min(1,dt*8);
-ai.weight=Math.max(0,1-sp*2);aw.weight=Math.max(0,sp<.5?sp*2:1)*Math.max(0,1-Math.max(0,sp-.5)*2);ar.weight=Math.max(0,sp-.5)*2;
-mx.update(dt);requestAnimationFrame(tick)}
+var silk=new T.MeshStandardMaterial({color:0xcfc6b3,roughness:.85,emissive:0x0a0808,fog:false,side:T.DoubleSide});
+var dark=new T.MeshBasicMaterial({color:0x050304,fog:false});
+function tubeTo(to,pts,rad,m){var c=new T.CatmullRomCurve3(pts.map(function(p){return new T.Vector3(p[0],p[1],p[2])}));var o=new T.Mesh(new T.TubeGeometry(c,14,rad,6),m||silk);to.add(o);return o}
+function shapeFrom(pts){var s=new T.Shape();s.moveTo(pts[0][0],pts[0][1]);for(var i=1;i<pts.length;i++)s.lineTo(pts[i][0],pts[i][1]);s.closePath();return s}
+function jagWing(len,wide,teeth){var p=[[0,0],[len*.25,-wide*.08],[len*.62,-wide*.2],[len*.92,-wide*.48],[len,-wide*.62]];
+  for(var i=teeth;i>=0;i--){var t=i/teeth;p.push([len*(.15+.8*t),-wide*(.55+ (i%2?-.14:.16))]);}
+  p.push([len*.02,-wide*.18]);return shapeFrom(p)}
+function jagCloth(w,len,teeth){var p=[[0,0],[w*.55,-.04],[w*.95,-len*.25],[w,-len*.72]];
+  for(var i=teeth;i>=0;i--){var t=i/teeth;p.push([w*(.05+.95*t),-len*(.86+ (i%2?.08:-.06))]);}
+  p.push([w*.02,-len*.5]);return shapeFrom(p)}
+
+var hw=[],sails=[],ant=[],spine2=[];
+for(var s=-1;s<=1;s+=2){
+  var g=new T.Group();g.position.set(s*.13,1.5,-.17);mom.add(g);
+  var wm=new T.Mesh(new T.ShapeGeometry(jagWing(1.15,.82,7)),silk);
+  wm.scale.x=s;g.add(wm);
+  // veins on the hind wing
+  var vg=new T.Group();g.add(vg);
+  for(var k=0;k<4;k++){var a=.18+k*.2;tubeTo(vg,[[0,0,0],[s*1.05*Math.cos(a)*.9,-.86*Math.sin(a)*.9,0]],.006,silk)}
+  g.rotation.y=s*.42;g.rotation.x=.12;
+  hw.push(g);
+  var sg=new T.Group();sg.position.set(s*.2,1.78,-.04);mom.add(sg);
+  var sm=new T.Mesh(new T.ShapeGeometry(jagCloth(.42,1.72,6)),silk);
+  sm.scale.x=s;sg.add(sm);sg.rotation.y=s*.22;sg.rotation.x=.05;
+  sails.push(sg);
+  spine2.push([s,g]);
+}
+// antennae on the head
+for(var s2=-1;s2<=1;s2+=2){
+  var pts=[[s2*.05,.2,.03],[s2*.12,.5,.06],[s2*.26,.78,.05],[s2*.4,.92,.02]];
+  tubeTo(momHead,pts,.011,silk);
+  for(var j=1;j<8;j++){var t=j/8,x=s2*(.05+.35*t),y=.2+.72*t-.1*t*t;
+    tubeTo(momHead,[[x,y,.04],[x+s2*.05,y-.07,.02]],.005,silk);
+    tubeTo(momHead,[[x,y,.04],[x-s2*.02,y+.09,.05]],.004,silk)}
+  ant.push(momHead);
+}
+// heavy spines along the back
+for(var q=0;q<6;q++){var sp=new T.Mesh(new T.ConeGeometry(.05+.02*(q%2),.42+(q%3)*.12,5),silk);
+  sp.position.set(Math.sin(q*1.3)*.15,1.35+q*.17,-.3);sp.rotation.x=-.95;mom.add(sp);spine2.push(sp)}
+
+var last=performance.now(),T0=0;
+function tick(){var now=performance.now();T0+=(now-last)*.001;last=now;
+  if(mom.visible){var t=T0;
+    var beat=Math.sin(t*5.8)*.48+Math.sin(t*2.1)*.12;
+    hw[0].rotation.y=-.42-beat*.26;hw[1].rotation.y=.42+beat*.26;
+    hw[0].rotation.x=.12+Math.sin(t*5.8+1)*.09;hw[1].rotation.x=.12+Math.sin(t*5.8+1)*.09;
+    sails[0].rotation.z=Math.sin(t*1.4)*.05;sails[1].rotation.z=-Math.sin(t*1.4)*.05;
+    sails[0].rotation.y=-.22-Math.sin(t*1.1)*.03;sails[1].rotation.y=.22+Math.sin(t*1.1)*.03;
+    for(var i=0;i<spine2.length;i++){var o=spine2[i];if(o.length){o[1].rotation.x=.12+Math.sin(t*1.9+i)*.06}}
+  }
+  requestAnimationFrame(tick)}
 tick();
-}catch(e){}});
 }catch(e){}})();
