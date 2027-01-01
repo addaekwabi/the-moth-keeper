@@ -444,7 +444,7 @@ function startCinematic(kind='story'){
  const sub=document.createElement('div');sub.textContent=c[1];sub.style.cssText='position:absolute;left:8%;bottom:12%;font:italic clamp(13px,2vw,18px) Georgia,serif;opacity:.85;text-shadow:0 2px 8px #000';
  const skip=document.createElement('button');skip.textContent='SKIP  ›';skip.style.cssText='position:absolute;right:calc(18px + env(safe-area-inset-right,0px));top:calc(18px + env(safe-area-inset-top,0px));pointer-events:auto;border:1px solid #d9c69b88;background:#09070acc;color:#f3e6c4;padding:10px 16px;border-radius:4px;font:600 11px system-ui;letter-spacing:.12em';
  cutsceneOverlay.append(bars,title,sub,skip);document.body.appendChild(cutsceneOverlay);
- const finish=()=>{if(!cutsceneState)return;try{localStorage.setItem(seenKey,'1')}catch(e){}cutsceneState=null;paused=false;cam.position.set(P.x,P.y+eye,P.z);cam.rotation.set(pitch,yaw,0);if(cutsceneOverlay){cutsceneOverlay.remove();cutsceneOverlay=null}dirty=true};
+ const finish=()=>{if(!cutsceneState)return;if(kind==='boss'&&ch===4)hush();try{localStorage.setItem(seenKey,'1')}catch(e){}cutsceneState=null;paused=false;cam.position.set(P.x,P.y+eye,P.z);cam.rotation.set(pitch,yaw,0);if(cutsceneOverlay){cutsceneOverlay.remove();cutsceneOverlay=null}dirty=true};
  skip.onclick=finish;
  cutsceneState={start:t,duration:kind==='opening'?9000:kind==='boss'?7800:6500,points,finish,px,py,pz,kind};
  paused=true;walk=look=null;mx=my=0;for(const k in K)K[k]=0;
