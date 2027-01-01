@@ -38,3 +38,10 @@ test('story, checkpoint, survival and cinematic systems remain present', () => {
   assert.match(js, /localStorage\.setItem\('moth-level'/);
   assert.match(js, /function setHp\(v\).*dmg/s);
 });
+
+test('low-end mobile fallback only drops shadows after sustained pressure at minimum render scale', () => {
+  assert.match(js, /ratio<=minRatio\+\.001&&measuredFPS<29/);
+  assert.match(js, /slowTicks>=2&&!mobileEco/);
+  assert.match(js, /r\.shadowMap\.enabled=false;sun\.castShadow=false;dust\.visible=false/);
+  assert.match(js, /MEASURING  ·  '\+\(mobileGPU\?30:60\)\+' FPS TARGET/);
+});
