@@ -63,8 +63,8 @@ test('Eli mimic boss instructions match the crouch-and-freeze attack check', () 
 });
 
 test('Nursery boss instructions match proximity-based thread collection', () => {
-  assert.match(js, /name:'The Nursery',tip:'Get close to all 3 glowing threads without being caught\\.'/);
-  assert.match(js, /Math\\.hypot\\(P\\.x-n\\.position\\.x,P\\.z-n\\.position\\.z\\)<1\\.4/);
+  assert.match(js, /name:'The Nursery',tip:'Get close to all 3 glowing threads without being caught\.'/);
+  assert.match(js, /Math\.hypot\(P\.x-n\.position\.x,P\.z-n\.position\.z\)<1\.4/);
 });
 
 test('Pale Mother boss instructions describe the actual collectible light markers', () => {
