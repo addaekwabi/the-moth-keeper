@@ -2,30 +2,39 @@
 
 Date: 2027-01-01
 Branch: `integration/definitive-moth-keeper`
+Latest verified code/test commit: `5a4aa34b2456528a5e19dda44a180ebd303e9abe`
 
-## Changes in this sprint
+## Implemented in this integration pass
 
-- Preserved the Claude-derived game source and all existing voice, music, wolf and extra-asset bundles.
-- Corrected the initial performance HUD so mobile devices display a 30 FPS target and desktop displays a 60 FPS target from first paint.
-- Improved the mobile fallback: when the device is already at its minimum render scale and remains below 29 FPS for two consecutive performance samples, the game enters a reduced-effects mode by disabling real-time shadows and dust. The mode is gated to mobile and is not activated merely because a device briefly dips.
-- Corrected the default gamepad mapping so LB runs and L3 toggles breath, matching the on-screen help; X remains the interact button. Existing custom mappings remain stored locally.\n- Added regression tests for the mobile fallback, initial FPS label and controller/help consistency.
+- Preserved the Claude-derived game source and all existing voice, music, wolf and extra-asset bundles. No audio was regenerated.
+- Corrected the initial performance HUD so mobile devices display a 30 FPS target and desktop displays a 60 FPS target.
+- Tuned adaptive render resolution around each platform target. The game now reduces render scale when measured rendering falls below the target tolerance, and raises it gradually only when there is headroom.
+- Kept the low-end mobile fallback conservative: real-time shadows and dust are disabled only after the mobile path reaches minimum render scale and remains below 29 FPS for two consecutive samples.
+- Improved gamepad menu focus so collapsed/zero-size buttons are excluded from navigation. A/X confirmation remains supported, and pause-menu and cinematic controls remain in the controller focus roots.
+- Deferred the ordered Three.js, audio, model-data and gameplay scripts. Classic deferred scripts preserve dependency execution order while allowing HTML parsing to continue.
+- Added a CDN preconnect and preloaded the scene's seven small PBR texture files so they can download while scripts are being fetched.
+- Expanded automated regression coverage for FPS thresholds, controller visibility/confirmation, deferred script order and texture preloads.
 
 ## Automated verification
 
-- `node --check js/part1.js`: passed in GitHub Actions.
-- `npm test`: passed in GitHub Actions, including the new low-end mobile fallback assertion.
-- Vercel preview deployment: READY for latest code and test commit `3e281d6c921152a84b7341fb0c3ec59b70cf23e1`.
+- GitHub Actions run: [run 53186114005](https://github.com/addaekwabi/the-moth-keeper/actions/runs/53186114005) — completed successfully.
+- `node --check js/part1.js`: passed.
+- `npm test`: passed.
+- Vercel check for commit `5a4aa34`: success, deployment completed. This confirms deployment status only; the browser-playable URL and actual runtime behaviour have not been independently verified.
 
 ## Not yet verified
 
-These checks require interactive gameplay on real devices and are not claimed as passed:
+These require interactive gameplay on real devices and are not claimed as passed:
 
 - Visual quality and monster readability in motion.
-- Actual FPS on the target 4 GB Android phone.
-- Controller pairing, navigation and gameplay from start to finish.
+- Actual frame rate on the target 4 GB Android phone.
+- Controller pairing and complete navigation/gameplay from title screen through ending.
 - Touch-control ergonomics in portrait and landscape.
-- Full chapter progression, boss encounters, audio timing and save/retry behavior.
+- Full chapter progression, boss encounters, audio timing and save/retry behaviour.
+- Whether the separate `assets/models/mom.glb` file is intentionally unused or should replace/augment the current procedural moth model. It is not referenced by the current gameplay script, so it has not been wired in blindly.
 
-## Safety of release
+## Release safety
 
-The changes are on the integration branch only. The original `main` branch remains at `75ae037dc12cd96f2e0a407f90dc4bfcda926bd2`. No merge or production promotion was performed.
+- The integration branch is separate from production.
+- Original `main` remains at `75ae037dc12cd96f2e0a407f90dc4bfcda926bd2` at the last check.
+- No merge or production promotion was performed.
