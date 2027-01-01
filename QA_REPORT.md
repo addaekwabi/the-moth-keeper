@@ -32,6 +32,10 @@ Latest CI-tested gameplay/test commit: `84f2dfb0260b3c9adb49ab185a990990025c1857
 - Static asset smoke: the root page, CSS, gameplay JS, all four existing audio/monster JS bundles and all seven preloaded texture files (14 URLs total) returned HTTP 200 with expected content types. The separate `mom.glb` was also fetched and inspected for metadata.
 - This is a deployment/asset-fetch check, not an interactive gameplay test. No browser gameplay, visual fidelity, or FPS result is claimed.
 
+## Manual QA handoff
+
+- A device/controller/gameplay checklist is available in [MANUAL_QA_CHECKLIST.md](MANUAL_QA_CHECKLIST.md). It covers mobile orientation, Xbox/PlayStation labels, full controller navigation, all three boss encounters, the wolf escape, both endings and measured FPS on the target Android phone.
+
 ## Not yet verified
 
 These require interactive gameplay on real devices and are not claimed as passed:
