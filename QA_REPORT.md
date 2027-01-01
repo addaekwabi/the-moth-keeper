@@ -35,7 +35,7 @@ These require interactive gameplay on real devices and are not claimed as passed
 - Controller pairing and complete navigation/gameplay from title screen through ending.
 - Touch-control ergonomics in portrait and landscape.
 - Full chapter progression, boss encounters, audio timing and save/retry behaviour.
-- Whether the separate `assets/models/mom.glb` file is intentionally unused or should replace/augment the current procedural moth model. It is not referenced by the current gameplay script, so it has not been wired in blindly.
+- The separate `assets/models/mom.glb` was inspected at the GLB metadata level: it is a rigged Vanguard humanoid with Idle/Run/TPose/Walk animations, not the Pale Mother. It is correctly left unused; replacing the custom moth monster with it would be a visual downgrade and a story mismatch.
 
 ## Release safety
 
