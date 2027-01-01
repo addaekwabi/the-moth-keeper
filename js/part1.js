@@ -759,3 +759,18 @@ if(!dirty)return;dirty=false;
 perfFrames++;const perfNow=performance.now();if(perfNow-perfSince>=1000){const measuredFPS=perfFrames*1000/(perfNow-perfSince);const cap=OPT.quality===2?maxRatio:Math.min(maxRatio,1);if(ratio>cap){ratio=cap;r.setPixelRatio(ratio)}if(measuredFPS<24&&ratio>minRatio){ratio=Math.max(minRatio,ratio-.1);r.setPixelRatio(ratio)}else if(measuredFPS>42&&ratio<maxRatio){ratio=Math.min(cap,ratio+.02);r.setPixelRatio(ratio)}if(mobileGPU&&measuredFPS<18){slowTicks++;if(slowTicks>=2&&!mobileEco){mobileEco=true;r.shadowMap.enabled=false;sun.castShadow=false;dust.visible=false}}else if(measuredFPS>28)slowTicks=0;perfFrames=0;perfSince=perfNow}
 if(!horror){const near=spots.map(q=>[Math.hypot(q[0]-P.x,(q[1]-P.y-2)*3,q[2]-P.z),q]).sort((a,b)=>a[0]-b[0]);lamps.forEach((l,i)=>l.position.set(...near[i][1].slice(0,3)));tag.textContent=Math.abs(P.x)<20&&Math.abs(P.z)<20?near[0][1][3]:'Private estate'}
 if(horror&&((frame=(frame+1)%6)===0))r.shadowMap.needsUpdate=true;fpsTick();sky.position.copy(cam.position);drawMap();r.render(scene,cam);drawHands()})();
+
+/* build 7: phase 1 free CC0 PBR textures (ambientCG) */
+;(function(){try{
+var L=new T.TextureLoader();
+function L2(u,srgb){var t=L.load(u);t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=Math.min(8,r.capabilities.getMaxAnisotropy());if(srgb)t.encoding=T.sRGBEncoding;return t}
+function set(m,c,n,rep,tint){if(!m)return;var cm=L2(c,true),nm=n?L2(n,false):null;
+if(rep){cm.repeat.set(rep,rep);if(nm)nm.repeat.set(rep,rep)}
+m.map=cm;m.color.set(tint||0xffffff);m.bumpMap=null;
+if(nm){m.normalMap=nm;m.normalScale=new T.Vector2(1,1)}
+m.needsUpdate=true}
+set(wall,'assets/tex/wall_c.jpg','assets/tex/wall_n.jpg',1,0xd9c8ae);
+set(oak,'assets/tex/wood_c.jpg','assets/tex/wood_n.jpg',.5);
+set(walnut,'assets/tex/wood_c.jpg','assets/tex/wood_n.jpg',.5,0x7a5a40);
+set(marble,'assets/tex/marble_c.jpg',null,.5);
+}catch(e){}})();
