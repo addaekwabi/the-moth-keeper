@@ -22,10 +22,16 @@ Claude's current branch additionally contains:
 
 Our source has some earlier implementations and useful reference material, but the current comparison does not justify wholesale copying of its single-file HTML or embedded data into Claude's modular project.
 
-## Work started on this branch
+## Implemented on the integration branch
 
-1. Corrected the FPS HUD so its target matches the scheduler: 30 FPS on the mobile render path and 60 FPS on the desktop render path. Previously, mobile was capped at 30 while the HUD claimed a 60 FPS target.
-2. Added a dependency-free Node test harness for syntax, asset load order, controller UI coverage, frame-cap messaging and core story/survival systems.
+1. Corrected the FPS HUD so its target matches the scheduler: 30 FPS on the mobile render path and 60 FPS on the desktop render path.
+2. Tuned adaptive resolution to react near the actual mobile/desktop frame targets rather than waiting for severe frame-rate collapse.
+3. Kept the low-end mobile emergency mode conservative: shadows and dust are disabled only after sustained sub-29 FPS at minimum render scale.
+4. Hardened gamepad menu focus by excluding collapsed/zero-size buttons; retained A/X confirmation and controller focus across pause and cinematic UI.
+5. Deferred the ordered classic scripts so the browser can parse the document while dependencies download, without changing execution order.
+6. Added CDN preconnect and preloads for the seven scene PBR textures.
+7. Expanded Node regression tests and CI coverage for these behaviours. The latest code/test commit passed GitHub Actions; Vercel reported deployment completed.
+8. Updated the QA report with exact verification and remaining manual QA. The separate `assets/models/mom.glb` is currently not referenced by gameplay, so it is flagged for visual inspection rather than being wired in without evidence.
 
 ## Next integration passes
 
