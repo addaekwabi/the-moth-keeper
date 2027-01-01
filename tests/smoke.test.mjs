@@ -118,6 +118,7 @@ test('in-game controller help reflects the connected pad and custom button bindi
   for (const action of ['interact','crouch','light','sprint','breath','fire','pause']) assert.match(js, new RegExp('padName\\(padBindings\\.' + action + '\\)'));
   assert.match(js, /padLastId=p\.id;padButtons=\[\];updatePadHelp\(\)/);
   assert.match(js, /padHelp=el2\('div','padhelp'\);updatePadHelp\(\)/);
+  assert.match(js, /padBindings\[k\]=i;updatePadHelp\(\)/);
 });
 
 test('gamepad prompts use PlayStation labels for Sony controllers and Xbox labels otherwise', () => {
