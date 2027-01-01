@@ -787,3 +787,25 @@ m.needsUpdate=true}
 set(tile,'assets/tex/tile_c.jpg','assets/tex/tile_n.jpg',.5);
 set(hallTile,'assets/tex/tile_c.jpg','assets/tex/tile_n.jpg',.5,0xf0eadc);
 }catch(e){}})();
+
+/* build 9: optional rigged character for mom, enable with ?char=1 (phase 2 trial) */
+;(function(){try{
+if(!/[?&]char=1/.test(location.search)||!T.GLTFLoader)return;
+new T.GLTFLoader().load('assets/models/mom.glb',function(g){try{
+var root=g.scene,box=new T.Box3().setFromObject(root),h=box.max.y-box.min.y||1;
+root.scale.setScalar(1.72/h);box.setFromObject(root);root.position.y=-box.min.y;
+for(var i=0;i<mom.children.length;i++)mom.children[i].visible=false;
+mom.add(root);
+var mx=new T.AnimationMixer(root);
+function A(n){var c=g.animations.find(function(a){return a.name===n})||g.animations[0];return mx.clipAction(c)}
+var ai=A('Idle'),aw=A('Walk'),ar=A('Run');
+ai.play();aw.play();ar.play();aw.weight=0;ar.weight=0;
+var lx=mom.position.x,lz=mom.position.z,sp=0,last=performance.now();
+function tick(){var now=performance.now(),dt=Math.min(.05,(now-last)/1000);last=now;
+var d=Math.hypot(mom.position.x-lx,mom.position.z-lz);lx=mom.position.x;lz=mom.position.z;
+var tgt=Math.min(1,d*40);sp+=(tgt-sp)*Math.min(1,dt*8);
+ai.weight=Math.max(0,1-sp*2);aw.weight=Math.max(0,sp<.5?sp*2:1)*Math.max(0,1-Math.max(0,sp-.5)*2);ar.weight=Math.max(0,sp-.5)*2;
+mx.update(dt);requestAnimationFrame(tick)}
+tick();
+}catch(e){}});
+}catch(e){}})();
