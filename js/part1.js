@@ -507,7 +507,7 @@ function setHp(v){if(v<hp){document.body.classList.remove('dmg');void document.b
 function chapter(n){think(n);if(n<5)lampEnd='';endBoss();for(const k in beaten)if(+k>=n)delete beaten[k];ch=n;banner(n);try{localStorage.setItem('moth-level',n);if(n>(+localStorage.getItem('moth-max')||0))localStorage.setItem('moth-max',n)}catch(e){}
 if(n<4)setGun(false);else if(!gun){shots=3;flareBtn.textContent='FLARE 3';raise=1;setGun(true)}
 got=n>=5?3:0;const s=STORY[n];goal.textContent=s.goal;buildField(s.at);
-page.visible=n<4;page.position.set(s.at[0],s.at[1]+1.2,s.at[2]);pageGlow.position.copy(page.position);pageGlow.intensity=n<4?1.2:0;cocoon.visible=n===4;if(n>0)startCinematic(n>=4?'boss':'chapter')}
+page.visible=n<4;page.position.set(s.at[0],s.at[1]+1.2,s.at[2]);pageGlow.position.copy(page.position);pageGlow.intensity=n<4?1.2:0;cocoon.visible=n===4;if(n>0)startCinematic('chapter')}
 const flash=new T.SpotLight(0xfff0d0,0,26,.55,.5);cam.add(flash,flash.target);flash.position.set(.18,-.2,0);flash.castShadow=true;flash.shadow.mapSize.set(512,512);flash.shadow.bias=-.002;flash.shadow.camera.near=.3;flash.shadow.camera.far=26;flash.target.position.set(0,0,-1);
 function spawnMom(dist){const bx=Math.sin(yaw),bz=Math.cos(yaw);mom.position.set(Math.max(-19,Math.min(19,P.x+bx*dist)),P.y,Math.max(-19,Math.min(19,P.z+bz*dist)));
 if(Math.hypot(mom.position.x-P.x,mom.position.z-P.z)<dist*.6)mom.position.set(P.x-bx*dist,P.y,P.z-bz*dist)}
