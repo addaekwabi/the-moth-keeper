@@ -57,6 +57,11 @@ test('mobile and desktop FPS targets match the actual frame scheduler', () => {
   assert.match(js, /stable\?target\+' FPS TARGET':'BELOW '\+target/);
 });
 
+test('Eli mimic boss instructions match the crouch-and-freeze attack check', () => {
+  assert.match(js, /name:'The Thing Wearing Eli',tip:'Crouch and freeze when it listens\. Reach the 3 lights he left behind\.'/);
+  assert.match(js, /4:\['He is listening! CROUCH and FREEZE',m=>m\|\|!crouch\]/);
+});
+
 test('Nursery boss instructions match proximity-based thread collection', () => {
   assert.match(js, /name:'The Nursery',tip:'Get close to all 3 glowing threads without being caught\\.'/);
   assert.match(js, /Math\\.hypot\\(P\\.x-n\\.position\\.x,P\\.z-n\\.position\\.z\\)<1\\.4/);
