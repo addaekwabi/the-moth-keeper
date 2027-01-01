@@ -53,3 +53,6 @@ html body canvas.bigmap{position:fixed!important;inset:0!important;margin:auto!i
 html body #menu>*{flex:0 0 100%}html body #menu h1{margin:0 0 auto!important}html body #menu button{flex:0 0 auto!important;width:auto!important;min-width:112px;height:58px;margin:0!important;padding:0 14px!important;clip-path:none!important;border:0!important;border-top:3px solid #ffffff30!important;border-radius:2px!important;background:#0c0f16e8!important;text-transform:uppercase;font-size:12px!important}
 html body #menu button:first-of-type{min-width:190px;height:76px;font-size:22px!important;background:linear-gradient(120deg,#a3161f,#4b070c)!important;border-top-color:#ffd98a!important}html body #menu button:active{transform:translateY(-4px);border-top-color:#e8b25a!important}#menu p:not(.tagline),#menu small{font-size:9px!important;opacity:.5}}
 @media (orientation:landscape){html body #menu .stack{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:flex-end!important;gap:8px!important;width:auto!important;max-width:none!important}}
+
+/* build 6: light colour grade */
+canvas{filter:saturate(1.07) contrast(1.04)}
