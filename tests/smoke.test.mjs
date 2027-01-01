@@ -39,6 +39,12 @@ test('story, checkpoint, survival and cinematic systems remain present', () => {
   assert.match(js, /function setHp\(v\).*dmg/s);
 });
 
+test('adaptive resolution reacts near each platform FPS target instead of waiting for severe drops', () => {
+  assert.match(js, /target=mobileGPU\?30:60,low=target-\(mobileGPU\?2:5\),high=target\+\(mobileGPU\?4:5\)/);
+  assert.match(js, /measuredFPS<low&&ratio>minRatio/);
+  assert.match(js, /measuredFPS>high&&ratio<cap/);
+});
+
 test('low-end mobile fallback only drops shadows after sustained pressure at minimum render scale', () => {
   assert.match(js, /ratio<=minRatio\+\.001&&measuredFPS<29/);
   assert.match(js, /slowTicks>=2&&!mobileEco/);
