@@ -621,7 +621,7 @@ function voice(k,cut){if(!extra[k]||!AC||!volume)return;const n=AC.createBufferS
 let chased=false,slam=0;
 function setPiece(dt){if(ch===3&&!chased&&!paused&&!boss){chased=true;slam=1.4;shake=1;footstep(1.6,500);beep(55,.7,.9,'square',28);navigator.vibrate&&navigator.vibrate([200,50,120]);padHaptic(.9,300);spawnMom(10);grace=2.5;aware=1;hunting=true;note('THE DOOR SLAMS. RUN.')}
 slam=Math.max(0,slam-dt);const fov=(cam.userData.fov||(cam.userData.fov=cam.fov))+(hunting?7:0)-slam*8;if(Math.abs(cam.fov-fov)>.1){cam.fov+=(fov-cam.fov)*Math.min(1,dt*6);cam.updateProjectionMatrix()}}
-const padOn=()=>!![...(navigator.getGamepads?navigator.getGamepads():[])].find(Boolean),padName=i=>['A','B','X','Y','LB','RB','LT','RT','View','Menu','L3','R3','Up','Down','Left','Right'][i]||'?';
+const padOn=()=>!![...(navigator.getGamepads?navigator.getGamepads():[])].find(Boolean),padName=i=>{const ps=/playstation|dualshock|dualsense|054c/i.test(padLastId),names=ps?['✕','○','□','△','L1','R1','L2','R2','Share','Options','L3','R3','Up','Down','Left','Right']:['A','B','X','Y','LB','RB','LT','RT','View','Menu','L3','R3','Up','Down','Left','Right'];return names[i]||'?'};
 // kidnapping: she drags you off instead of wounding you; tear free before the silk closes
 let taken=null,grabT=0;
 function kidnap(){if(taken||grabT||over)return;grabT=performance.now();paused=true;hush();beep(180,1.6,.4,'sawtooth',520);padHaptic(.8,600);document.body.classList.add('cine');setTimeout(struggle,2400)}
