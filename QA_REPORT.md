@@ -11,9 +11,10 @@ Latest verified code/test commit: `5a4aa34b2456528a5e19dda44a180ebd303e9abe`
 - Tuned adaptive render resolution around each platform target. The game now reduces render scale when measured rendering falls below the target tolerance, and raises it gradually only when there is headroom.
 - Kept the low-end mobile fallback conservative: real-time shadows and dust are disabled only after the mobile path reaches minimum render scale and remains below 29 FPS for two consecutive samples.
 - Improved gamepad menu focus so collapsed/zero-size buttons are excluded from navigation. A/X confirmation remains supported, and pause-menu and cinematic controls remain in the controller focus roots.
+- Corrected gameplay interaction to use the standard A/Cross button by default and removed the hard-coded X fallback that previously bypassed a user's remapped interaction button.
 - Deferred the ordered Three.js, audio, model-data and gameplay scripts. Classic deferred scripts preserve dependency execution order while allowing HTML parsing to continue.
 - Added a CDN preconnect and preloaded the scene's seven small PBR texture files so they can download while scripts are being fetched.
-- Expanded automated regression coverage for FPS thresholds, controller visibility/confirmation, deferred script order and texture preloads.
+- Expanded automated regression coverage for FPS thresholds, controller visibility/confirmation/remapping, deferred script order and texture preloads.
 
 ## Automated verification
 
