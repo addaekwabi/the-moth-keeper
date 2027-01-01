@@ -19,6 +19,15 @@ The additional function surface includes:
 - Character/monster assets: `makeEli`, `eliAnim`, `makeWolf`, `wolfTick`, `scareWolf`, `jagWing`, `jagCloth`.
 - Options/input/audio: `applyOpt`, `settings`, `remap`, `voice`, `playTrack`, `loadExtra`.
 
+## Targeted implementation diff
+
+A follow-up comparison of the actual function bodies confirms:
+- The cinematic camera sequence (`startCinematic`) is byte-for-byte identical between the two versions. Our earlier cinematic work is already present in Claude's base; no duplicate cinematic port is needed.
+- Claude adds the detailed Pale Mother pass (`detail`): instanced fur, compound eyes, feathered antennae and claw details. This is absent from our earlier source.
+- Claude adds a dedicated textured wolf mesh and its pursuit/flee behaviour (`makeWolf`, `wolfTick`, `scareWolf`), also absent from our earlier source.
+- Claude's `bossTick` additionally updates the live HUD and objective marker; its retry path resets extra stealth/battery/closet state that the earlier retry path did not reset.
+- The `mom.glb` file in Claude's asset folder is a separate rigged Vanguard humanoid (Idle/Run/TPose/Walk), not the Pale Mother. It is not referenced by the gameplay code and should remain unused.
+
 ## Comparison decision
 
 Claude remains the better functional foundation. Our branch does not currently expose a named gameplay function that Claude lacks. The valuable work from our branch should therefore be treated as a reference for implementation quality, geometry, material choices, animation timing, mobile layout and performance—not as a bulk feature transplant.
