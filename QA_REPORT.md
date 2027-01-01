@@ -2,7 +2,7 @@
 
 Date: 2027-01-01
 Branch: `integration/definitive-moth-keeper`
-Latest CI-tested gameplay/test commit: `3d166f0f77714a099dddcf38503241d325eaf69d`
+Latest CI-tested gameplay/test commit: `04e9e01fac35a74d9b75ba88b0b0798d3e3d2f07`
 
 ## Implemented in this integration pass
 
@@ -17,14 +17,15 @@ Latest CI-tested gameplay/test commit: `3d166f0f77714a099dddcf38503241d325eaf69d
 - Added a CDN preconnect and preloaded the scene's seven small PBR texture files so they can download while scripts are being fetched.
 - Corrected all three boss objective descriptions to match their actual mechanics: thread proximity, crouch-and-freeze stealth, and hanging-light proximity.
 - Fixed the Eli mimic reveal cinematic: it now stages and animates the Eli-shaped creature instead of accidentally framing the Pale Mother.
+- Added the existing Eli mimic voice line to the reveal cue, reusing the shipped audio bundle without generating or uploading new voice assets.
 - Expanded automated regression coverage for FPS thresholds, controller visibility/confirmation/remapping, mobile orientation controls, boss objective wording, deferred script order and texture preloads.
 
 ## Automated verification
 
-- GitHub Actions run: [run 53187386122](https://github.com/addaekwabi/the-moth-keeper/actions/runs/53187386122) — completed successfully.
+- GitHub Actions run: [run 53187577784](https://github.com/addaekwabi/the-moth-keeper/actions/runs/53187577784) — completed successfully.
 - `node --check js/part1.js`: passed.
 - `npm test`: passed.
-- Vercel preview: [open the integration build](https://the-moth-keeper-upgrade-kqc12ki6j-addaekwabis-projects.vercel.app) — deployment state READY; root page returned HTTP 200.
+- Vercel preview: [open the integration build](https://the-moth-keeper-upgrade-2pz1e3key-addaekwabis-projects.vercel.app) — deployment state READY; root page returned HTTP 200.
 - Static asset smoke: `css/game.css`, `js/part1.js`, all four existing audio/monster JS bundles, `assets/tex/wall_c.jpg`, and `assets/models/mom.glb` each returned HTTP 200 with expected content types.
 - This is a deployment/asset-fetch check, not an interactive gameplay test. No browser gameplay, visual fidelity, or FPS result is claimed.
 
