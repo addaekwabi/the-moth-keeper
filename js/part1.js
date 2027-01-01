@@ -411,7 +411,7 @@ let cutsceneState=null,cutsceneOverlay=null;
 function startCinematic(kind='story'){
  if(cutsceneState||!horror)return;
  if(kind==='boss'&&ch===4)eliAnim();
- const seenKey=kind==='opening'?'moth-cutscene-opening':kind==='boss'?'moth-cutscene-boss-'+ch:'moth-cutscene-level-'+ch;try{if(localStorage.getItem(seenKey)==='1')return}catch(e){}
+ const seenKey=kind==='opening'?'moth-cutscene-opening':kind==='boss'?'moth-cutscene-boss-v2-'+ch:'moth-cutscene-level-'+ch;try{if(localStorage.getItem(seenKey)==='1')return}catch(e){}
  const t=performance.now(),px=P.x,py=P.y,pz=P.z,sy=Math.sin(yaw),cy=Math.cos(yaw);
  const focus=kind==='boss'&&ch===4&&eliBody&&eliBody.visible?[eliBody.position.x,eliBody.position.y+1.2,eliBody.position.z]:kind==='boss'&&mom.visible?[mom.position.x,mom.position.y+1.7,mom.position.z]:[px,py+1.35,pz-2];
  const points=kind==='boss'&&ch===4&&eliBody&&eliBody.visible?[
