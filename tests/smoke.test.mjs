@@ -7,6 +7,13 @@ const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const js = readFileSync(new URL('../js/part1.js', import.meta.url), 'utf8');
 const css = readFileSync(new URL('../css/game.css', import.meta.url), 'utf8');
 
+test('critical scene textures are preloaded and the CDN connection is warmed', () => {
+  assert.match(html, /rel="preconnect" href="https:\/\/cdn\.jsdelivr\.net" crossorigin/);
+  for (const asset of ['wall_c.jpg', 'wall_n.jpg', 'wood_c.jpg', 'wood_n.jpg', 'marble_c.jpg', 'tile_c.jpg', 'tile_n.jpg']) {
+    assert.ok(html.includes(`<link rel="preload" as="image" href="assets/tex/${asset}">`), `missing texture preload: ${asset}`);
+  }
+});
+
 test('gameplay script parses without syntax errors', () => {
   assert.doesNotThrow(() => execFileSync(process.execPath, ['--check', 'js/part1.js']));
 });
