@@ -72,6 +72,13 @@ test('Pale Mother boss instructions describe the actual collectible light marker
   assert.match(js, /if\(Math\.hypot\(P\.x-n\.position\.x,P\.z-n\.position\.z\)<1\.4\)\{n\.visible=false/);
 });
 
+test('Eli mimic boss cinematic frames and animates Eli rather than the Pale Mother', () => {
+  assert.match(js, /if\(kind==='boss'&&ch===4\)eliAnim\(\)/);
+  assert.match(js, /kind==='boss'&&ch===4&&eliBody&&eliBody\.visible/);
+  assert.match(js, /q\.kind==='boss'&&ch===4&&eliBody&&eliBody\.visible/);
+  assert.match(js, /eliBody\.head\.rotation\.z=/);
+});
+
 test('story, checkpoint, survival and cinematic systems remain present', () => {
   for (const marker of ['function startCinematic', 'function updateCinematic', 'function checkpoint', 'function retry', 'function bossTick', 'function wolfTick']) {
     assert.ok(js.includes(marker), `missing core system: ${marker}`);
