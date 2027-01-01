@@ -11,12 +11,22 @@ test('gameplay script parses without syntax errors', () => {
   assert.doesNotThrow(() => execFileSync(process.execPath, ['--check', 'js/part1.js']));
 });
 
-test('HTML loads all local audio and monster assets before gameplay', () => {
+test('HTML defers scripts in dependency order without blocking document parsing', () => {
   const files = ['assets/voice.js', 'assets/track.js', 'assets/extra.js', 'assets/wolf.js'];
-  for (const file of files) assert.ok(html.includes(`src="${file}"`), `missing script: ${file}`);
-  const gameplayIndex = html.indexOf('src="js/part1.js"');
-  assert.ok(gameplayIndex > -1, 'gameplay entry point is missing');
-  for (const file of files) assert.ok(html.indexOf(`src="${file}"`) < gameplayIndex, `${file} must load before gameplay`);
+  const ordered = [
+    'https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js',
+    'https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/utils/BufferGeometryUtils.js',
+    'https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/objects/Reflector.js',
+    ...files,
+    'js/part1.js'
+  ];
+  let previous = -1;
+  for (const file of ordered) {
+    const tag = `<script defer src="${file}"></script>`;
+    const index = html.indexOf(tag);
+    assert.ok(index > previous, `missing or out-of-order deferred script: ${file}`);
+    previous = index;
+  }
 });
 
 test('controller navigation includes pause menu and cinematic UI', () => {
