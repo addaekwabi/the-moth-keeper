@@ -113,6 +113,13 @@ test('low-end mobile fallback only drops shadows after sustained pressure at min
   assert.match(js, /MEASURING  ·  '\+\(mobileGPU\?30:60\)\+' FPS TARGET/);
 });
 
+test('in-game controller help reflects the connected pad and custom button bindings', () => {
+  assert.match(js, /const updatePadHelp=\(\)=>\{if\(padHelp\)padHelp\.textContent=/);
+  for (const action of ['interact','crouch','light','sprint','breath','fire','pause']) assert.match(js, new RegExp('padName\\(padBindings\\.' + action + '\\)'));
+  assert.match(js, /padLastId=p\.id;padButtons=\[\];updatePadHelp\(\)/);
+  assert.match(js, /padHelp=el2\('div','padhelp'\);updatePadHelp\(\)/);
+});
+
 test('gamepad prompts use PlayStation labels for Sony controllers and Xbox labels otherwise', () => {
   assert.match(js, /playstation\|dualshock\|dualsense\|054c/);
   assert.match(js, /\['✕','○','□','△','L1','R1','L2','R2','Share','Options'/);
