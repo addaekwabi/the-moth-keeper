@@ -91,3 +91,5 @@ canvas{filter:saturate(1.07) contrast(1.04)}
 /* build 13: damage feedback */
 body.dmg::before{content:"";position:fixed;inset:0;z-index:4;pointer-events:none;box-shadow:inset 0 0 130px 10px #b0002acc;animation:dmgfade .52s ease-out forwards}
 @keyframes dmgfade{0%{opacity:1}100%{opacity:0}}
+/* Keep controller focus visible on title, dialogue, settings and cinematic controls. */
+button.controller-focused{outline:3px solid #ffe0a0!important;outline-offset:3px;box-shadow:0 0 0 4px #e8b25a33}
