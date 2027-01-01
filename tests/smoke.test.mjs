@@ -57,6 +57,11 @@ test('mobile and desktop FPS targets match the actual frame scheduler', () => {
   assert.match(js, /stable\?target\+' FPS TARGET':'BELOW '\+target/);
 });
 
+test('Nursery boss instructions match proximity-based thread collection', () => {
+  assert.match(js, /name:'The Nursery',tip:'Get close to all 3 glowing threads without being caught\\.'/);
+  assert.match(js, /Math\\.hypot\\(P\\.x-n\\.position\\.x,P\\.z-n\\.position\\.z\\)<1\\.4/);
+});
+
 test('Pale Mother boss instructions describe the actual collectible light markers', () => {
   assert.match(js, /name:'The Pale Mother',tip:'Find the 3 hanging lights around the hall, then fire your last flare\.'/);
   assert.match(js, /if\(Math\.hypot\(P\.x-n\.position\.x,P\.z-n\.position\.z\)<1\.4\)\{n\.visible=false/);
