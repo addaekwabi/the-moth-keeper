@@ -732,7 +732,7 @@ if(clip&&AC&&volume){const src=AC.createBufferSource();src.buffer=clip.buf;src.c
 else{const ms=1600+text.length*55;talking=subT=setTimeout(done,ms);if(volume&&window.speechSynthesis){const u=new SpeechSynthesisUtterance(text);u.pitch=c==='e'?1.6:c==='v'?.7:1;u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u)}}}
 function hush(){queue.length=0;clearTimeout(subT);if(talking&&talking.stop)talking.stop();talking=null;sub.textContent='';if(window.speechSynthesis)speechSynthesis.cancel()}
 function speak(...ids){hush();for(const id of ids)queue.push([id[0],+id.slice(1)]);next()}
-const CUES=[['Eli was afraid','v0'],['moths carry voices','k0'],['will need a body','v1'],['spun herself','k1'],['Something knocks','e0'],['holds you very tightly','e1','e2'],['voice screams','k2','k3'],['begins to wrap you','v6'],['calls a name','v7','k4']];
+const CUES=[['Eli was afraid','v0'],['moths carry voices','k0'],['will need a body','v1'],['spun herself','k1'],['Crouch and freeze','e0'],['Something knocks','e0'],['holds you very tightly','e1','e2'],['voice screams','k2','k3'],['begins to wrap you','v6'],['calls a name','v7','k4']];
 const card0=card;card=function(who,text,choices){if(who==='ENDING: LIGHTS ON')text=lampEnd+text;walk=look=null;mx=my=0;holding=false;card0(who,text,choices);const q=CUES.find(q=>text.includes(q[0]));if(q)speak(...q.slice(1));else hush()};
 say=t=>{if(talking)return;const q=t.toLowerCase(),id=/burns/.test(q)?'v5':/still|warm|hide|quiet/.test(q)?'v4':/light/.test(q)?'v3':/son|eli/.test(q)?'v6':'v7';speak(id)};
 let loading=false;
