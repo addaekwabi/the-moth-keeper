@@ -23,6 +23,8 @@ test('controller navigation includes pause menu and cinematic UI', () => {
   assert.match(js, /#menu,\.card,#cinematic-overlay,#pausemenu/);
   assert.match(js, /function pollController\(dt\)/);
   assert.match(css, /controller-focused/);
+  assert.match(js, /r\.width>0&&r\.height>0/);
+  assert.match(js, /if\(edge\(0\)\|\|edge\(2\)\)\{uiFocusedButton\.click\(\)/);
 });
 
 test('mobile and desktop FPS targets match the actual frame scheduler', () => {
