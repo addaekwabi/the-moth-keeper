@@ -176,7 +176,7 @@ function controllerUi(p,edge,ax){
  const roots=[...document.querySelectorAll('#menu,.card,#cinematic-overlay,#pausemenu')].filter(x=>x.isConnected&&getComputedStyle(x).display!=='none'&&getComputedStyle(x).visibility!=='hidden');
  const root=roots[roots.length-1];
  if(!root){if(uiFocusedButton)uiFocusedButton.classList.remove('controller-focused');uiFocusedButton=null;uiActiveRoot=null;uiFocusIndex=0;uiNavLatch=0;uiAxisLatch=0;return false}
- const items=[...root.querySelectorAll('button:not(:disabled)')].filter(x=>getComputedStyle(x).display!=='none'&&getComputedStyle(x).visibility!=='hidden'&&x.getAttribute('aria-hidden')!=='true');
+ const items=[...root.querySelectorAll('button:not(:disabled)')].filter(x=>{const s=getComputedStyle(x),r=x.getBoundingClientRect();return s.display!=='none'&&s.visibility!=='hidden'&&x.getAttribute('aria-hidden')!=='true'&&r.width>0&&r.height>0});
  if(!items.length)return true;
  if(pendingRemap){const idx=p.buttons.findIndex((b,i)=>b&&b.pressed&&!padButtons[i]);if(idx>=0){const key=pendingRemap;padBindings[key]=idx;pendingRemap=null;try{localStorage.setItem('moth-pad-bindings',JSON.stringify(padBindings))}catch(e){}items.forEach(b=>{if(b.dataset.padAction===key)b.textContent=(b.dataset.padLabel||key)+': button '+idx});note('Controller binding saved');padHaptic(.2,60)}return true}
  const setFocus=i=>{uiFocusIndex=(i+items.length)%items.length;if(uiFocusedButton)uiFocusedButton.classList.remove('controller-focused');uiFocusedButton=items[uiFocusIndex];uiFocusedButton.classList.add('controller-focused');uiFocusedButton.focus({preventScroll:true});uiFocusedButton.scrollIntoView({block:'nearest',inline:'nearest'})};
