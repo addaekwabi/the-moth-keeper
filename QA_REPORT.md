@@ -11,7 +11,7 @@ Latest gameplay/test commit: `8a433ce86aef58ba72c379887eef4732bbd578b9`
 - Corrected the initial performance HUD so mobile devices display a 30 FPS target and desktop displays a 60 FPS target.
 - Tuned adaptive render resolution around each platform target. The game now reduces render scale when measured rendering falls below the target tolerance, and raises it gradually only when there is headroom.
 - Kept the low-end mobile fallback conservative: real-time shadows and dust are disabled only after the mobile path reaches minimum render scale and remains below 29 FPS for two consecutive samples.
-- Improved gamepad menu focus so collapsed/zero-size buttons are excluded from navigation. A/X confirmation remains supported, and pause-menu and cinematic controls remain in the controller focus roots.
+- Improved gamepad menu focus so collapsed/zero-size buttons are excluded from navigation, and added a visible focus treatment across title, dialogue, settings and cinematic buttons. A/X confirmation remains supported, and pause-menu and cinematic controls remain in the controller focus roots.
 - Corrected gameplay interaction to use the standard A/Cross button by default and removed the hard-coded X fallback that previously bypassed a user's remapped interaction button.
 - Deferred the ordered Three.js, audio, model-data and gameplay scripts. Classic deferred scripts preserve dependency execution order while allowing HTML parsing to continue.
 - Added a CDN preconnect and preloaded the scene's seven small PBR texture files so they can download while scripts are being fetched.
