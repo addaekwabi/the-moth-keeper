@@ -106,6 +106,11 @@ test('adaptive resolution reacts near each platform FPS target instead of waitin
   assert.match(js, /measuredFPS>high&&ratio<cap/);
 });
 
+test('secondary moth detail animation is throttled to the same mobile/desktop target', () => {
+  assert.match(js, /var last=performance\.now\(\),T0=0,step=1000\/\(mobileGPU\?30:60\)/);
+  assert.match(js, /if\(elapsed>=step\)\{T0\+=elapsed\*\.001;last=now/);
+});
+
 test('low-end mobile fallback only drops shadows after sustained pressure at minimum render scale', () => {
   assert.match(js, /ratio<=minRatio\+\.001&&measuredFPS<29/);
   assert.match(js, /slowTicks>=2&&!mobileEco/);
