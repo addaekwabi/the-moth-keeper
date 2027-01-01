@@ -60,6 +60,10 @@ test('mobile layout provides a landscape prompt and compact landscape action con
   for (const id of ['#x136', '#x194', '#x252', '#x310', '#x366']) assert.ok(css.includes(id), `missing mobile action control style: ${id}`);
 });
 
+test('optional FPS HUD continues updating on the animated title screen', () => {
+  assert.match(js, /function titleScene\(\)[\s\S]*?fpsTick\(\);r\.render\(scene,cam\)/);
+});
+
 test('mobile and desktop FPS targets match the actual frame scheduler', () => {
   assert.match(js, /1000\/\(mobileGPU\?30:60\)/);
   assert.match(js, /target=mobileGPU\?30:60,stable=fps>=target/);
